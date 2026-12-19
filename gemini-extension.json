@@ -1,0 +1,11 @@
+{
+  "name": "luroa-runway-migration-mcp",
+  "version": "1.0.0",
+  "description": "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Runway Unlimited migration planner, H3 audio shot splitter, and 4K safe-zone MCP extension.",
+  "mcpServers": {
+    "luroa-runway-migration": {
+      "command": "node",
+      "args": ["${extensionPath}/src/mcp-server.mjs"]
+    }
+  }
+}
