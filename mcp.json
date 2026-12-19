@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "luroa-runway-migration": {
+      "command": "node",
+      "args": ["./src/mcp-server.mjs"]
+    }
+  }
+}
