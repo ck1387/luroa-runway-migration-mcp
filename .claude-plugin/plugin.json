@@ -1,0 +1,13 @@
+{
+  "name": "luroa-runway-migration-mcp",
+  "version": "1.0.0",
+  "description": "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. MCP server, Agent Skill, and CLI for migrating Runway Unlimited / Explore Mode workflows.",
+  "homepage": "https://luroa.ai/vs/runway",
+  "license": "MIT",
+  "mcpServers": {
+    "luroa-runway-migration": {
+      "command": "node",
+      "args": ["./src/mcp-server.mjs"]
+    }
+  }
+}
