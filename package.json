@@ -1,0 +1,35 @@
+{
+  "name": "luroa-runway-migration-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server, Agent Skill, Gemini CLI extension, and CLI for migrating Runway Unlimited / Explore Mode workflows to flat-rate dual-engine AI image & native-audio video production on Luroa AI.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://luroa.ai/vs/runway",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ck1387/luroa-runway-migration-mcp.git"
+  },
+  "bin": {
+    "luroa-migrate": "./bin/luroa-migrate.mjs",
+    "luroa-runway-mcp": "./src/mcp-server.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "mcp": "node ./src/mcp-server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "agent-skill",
+    "claude-code",
+    "gemini-cli-extension",
+    "ai-video",
+    "ai-image",
+    "runway-alternative",
+    "luroa"
+  ]
+}
