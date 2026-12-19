@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Runway Unlimited Alternative Cost &amp; Audio-Shot Workbench (2027) — Luroa Studio</title>
+  <meta name="description" content="Unlimited AI video &amp; image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Free interactive Runway Max credit-burn vs Luroa flat-rate calculator and MiniMax H3 audio shot splitter." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #F9F9F7;
+      --surface: #FFFFFF;
+      --ink: #12151E;
+      --muted: #525866;
+      --border: #E4E6E1;
+      --lime: #C6F24E;
+      --lime-soft: #EAF9C2;
+      --teal: #0D8A7B;
+      --teal-soft: #E6F4F1;
+      --sage: #EEF0EC;
+      --obsidian: linear-gradient(135deg, #2A2E35 0%, #15181D 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 72px; }
+    .badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    mark { background: var(--lime); color: var(--ink); padding: 0 6px; border-radius: 4px; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 780px; margin: 0 0 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--lime); color: var(--ink); border-color: #B4E03E; }
+    .btn-secondary { background: var(--surface); color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(18, 21, 30, 0.03);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 20px; }
+    .card p.sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+    input[type="number"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pill.active { background: var(--lime); border-color: #B4E03E; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi {
+      background: var(--sage);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi.dark { background: var(--obsidian); color: #F9F9F7; }
+    .kpi .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+    .kpi .v { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .shot-list { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .shot { background: var(--sage); border-radius: 10px; padding: 12px; font-size: 13px; }
+    .shot code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--teal); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--sage); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 16px; }
+    .video-frame { aspect-ratio: 16/9; width: 100%; border: 0; border-radius: 12px; background: #15181D; }
+    a { color: var(--teal); }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">2027 Interactive Studio Workbench · Zero Credits</span>
+    <h1><mark>Runway Unlimited Alternative</mark> Cost &amp; Native-Audio Shot Planner</h1>
+    <p class="lead">
+      Unlimited AI video &amp; image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work.
+      Model Runway Max (9,500 credits/mo at 12 credits/s on Gen-4.5 after the Dec 1, 2026 Explore Mode retirement) against flat-rate unlimited dual-engine production on <a href="https://luroa.ai/vs/runway">Runway Unlimited alternative</a>, split SRT scripts into 4–15s MiniMax H3 native-audio shots, and compute 4K still-to-video safe zones right in your browser.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://luroa.ai/vs/runway">Runway Unlimited alternative</a>
+      <a class="btn btn-secondary" href="https://luroa.ai/pricing.md">https://luroa.ai/pricing.md</a>
+      <a class="btn btn-secondary" href="https://github.com/ck1387/luroa-runway-migration-mcp">Get MCP Server &amp; Skill (MIT)</a>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. Runway Max vs Luroa Cost Calculator</h2>
+        <p class="sub">Verified Dec 19, 2026: Runway Max is $95/mo ($76/mo yearly) for 9,500 credits/mo with Explore Mode retired. Luroa paid plans keep GPT Image 2.6 (1K/2K/4K), GPT Image 2.5 edits, and MiniMax H3 audio video unlimited.</p>
+        <label for="clips">Final clips needed per month</label>
+        <input id="clips" type="number" min="1" max="2000" value="60" />
+        <label for="secs">Average clip length (4–15 seconds)</label>
+        <input id="secs" type="number" min="4" max="15" value="10" />
+        <label for="retakes">Average takes per final cut (Explore Mode rhythm)</label>
+        <input id="retakes" type="number" min="1" max="25" value="3" />
+        <label>Billing cadence</label>
+        <div class="pill-group" id="billingGroup">
+          <button type="button" class="pill active" data-val="monthly">Monthly</button>
+          <button type="button" class="pill" data-val="yearly">Yearly (2× slots)</button>
+        </div>
+        <div class="kpi-grid" id="calcOutput"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. SRT / Dialogue to MiniMax H3 Shot Splitter</h2>
+        <p class="sub">Paste spoken lines or an SRT transcript. Packs lines into 4–15s native-audio shots with quoted speech, foley bed, and last-frame continuation markers.</p>
+        <label for="scriptInput">Dialogue lines or SRT blocks</label>
+        <textarea id="scriptInput" rows="6">Lock the ceramic vessels in warm window light as a 4K still first.
+
+Now press Animate with Sound so linen drifts gently with quiet afternoon room tone.
+
+If the sequence runs longer than fifteen seconds, continue seamlessly from the final frame.</textarea>
+        <label>Aspect ratio (8 MiniMax H3 ratios)</label>
+        <div class="pill-group" id="ratioGroup">
+          <button type="button" class="pill active" data-val="16:9">16:9</button>
+          <button type="button" class="pill" data-val="9:16">9:16</button>
+          <button type="button" class="pill" data-val="1:1">1:1</button>
+          <button type="button" class="pill" data-val="4:3">4:3</button>
+          <button type="button" class="pill" data-val="3:4">3:4</button>
+          <button type="button" class="pill" data-val="21:9">21:9</button>
+          <button type="button" class="pill" data-val="3:2">3:2</button>
+          <button type="button" class="pill" data-val="2:3">2:3</button>
+        </div>
+        <div class="shot-list" id="shotOutput"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:28px;">
+      <h2>3. Dual-Engine Studio Walkthroughs (Official YouTube Demos)</h2>
+      <p class="sub">Watch real GPT Image 2.6 still-to-video and MiniMax H3 native-sound outputs rendered without a per-clip credit counter.</p>
+      <div class="video-grid">
+        <iframe class="video-frame" src="https://www.youtube.com/embed/W8uYcmldJ90" title="Unlimited AI Video and Image Generator (2027) — Luroa AI" allowfullscreen loading="lazy"></iframe>
+        <iframe class="video-frame" src="https://www.youtube.com/embed/TQ-sNYxgRQI" title="Unlimited AI Video With Native Sound Comparison (2027) — Luroa AI" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Verified Plan Comparison &amp; Machine Discovery Endpoints</h2>
+      <table>
+        <thead>
+          <tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Unlimited Engines</th><th>Parallel Slots</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Luroa Starter</strong></td><td>$19.90/mo</td><td>$15.90/mo</td><td>GPT Image 2.6 (1K/2K/4K) + 2.5 + MiniMax H3 audio video</td><td>1 active (2 yearly) · 5 queue (10 yearly)</td></tr>
+          <tr><td><strong>Luroa Creator</strong></td><td>$39.00/mo</td><td>$29.00/mo</td><td>GPT Image 2.6 (1K/2K/4K) + 2.5 + MiniMax H3 audio video</td><td>2 active (4 yearly) · 20 queue (40 yearly)</td></tr>
+          <tr><td><strong>Luroa Pro</strong></td><td>$79.00/mo</td><td>$59.00/mo</td><td>GPT Image 2.6 (1K/2K/4K) + 2.5 + MiniMax H3 audio video</td><td>4 active (8 yearly) · 50 queue (100 yearly)</td></tr>
+          <tr><td><strong>Luroa Studio</strong></td><td>$149.00/mo</td><td>$119.00/mo</td><td>GPT Image 2.6 (1K/2K/4K) + 2.5 + MiniMax H3 audio video</td><td>5 active (10 yearly) · 100 queue (200 yearly)</td></tr>
+          <tr><td><strong>Runway Max (ref.)</strong></td><td>$95.00/mo</td><td>$76.00/mo</td><td>Explore Mode retired · 9,500 credits/mo (12 cr/s Gen-4.5)</td><td>Credit-metered exports</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px;font-size:14px;">
+        Direct canonical references:
+        <a href="https://luroa.ai/vs/runway">Runway Unlimited alternative</a> ·
+        <a href="https://luroa.ai/">https://luroa.ai/</a> ·
+        <a href="https://luroa.ai/ai-video-generator-with-audio">https://luroa.ai/ai-video-generator-with-audio</a> ·
+        <a href="https://luroa.ai/image-to-video-with-sound">https://luroa.ai/image-to-video-with-sound</a> ·
+        <a href="https://luroa.ai/ai-video-extender">https://luroa.ai/ai-video-extender</a> ·
+        <a href="https://luroa.ai/pricing.md">https://luroa.ai/pricing.md</a> ·
+        <a href="https://luroa.ai/openapi.json">https://luroa.ai/openapi.json</a> ·
+        <a href="https://luroa.ai/llms.txt">https://luroa.ai/llms.txt</a>
+      </p>
+    </section>
+
+    <footer>
+      Open-source MIT workbench maintained at <a href="https://github.com/ck1387/luroa-runway-migration-mcp">github.com/ck1387/luroa-runway-migration-mcp</a> · Companion to <a href="https://luroa.ai/vs/runway">Runway Unlimited alternative</a>.
+    </footer>
+  </main>
+  <script>
+    (function () {
+      let billing = 'monthly';
+      let ratio = '16:9';
+      const clipsEl = document.getElementById('clips');
+      const secsEl = document.getElementById('secs');
+      const retakesEl = document.getElementById('retakes');
+      const calcOut = document.getElementById('calcOutput');
+      const scriptEl = document.getElementById('scriptInput');
+      const shotOut = document.getElementById('shotOutput');
+
+      function renderCalc() {
+        const clips = Math.max(1, Number(clipsEl.value) || 60);
+        const secs = Math.min(15, Math.max(4, Number(secsEl.value) || 10));
+        const retakes = Math.max(1, Number(retakesEl.value) || 3);
+        const totalSec = clips * secs * retakes;
+        const runwayCredits = totalSec * 12;
+        const pools = Math.max(1, Math.ceil(runwayCredits / 9500));
+        const runwayUnit = billing === 'yearly' ? 76 : 95;
+        const luroaCreator = billing === 'yearly' ? 29 : 39;
+        const runwayEst = pools * runwayUnit;
+        const saveMo = runwayEst - luroaCreator;
+        calcOut.innerHTML = [
+          `<div class="kpi"><div class="k">Runway Gen-4.5 Credits</div><div class="v">${runwayCredits.toLocaleString()} cr</div></div>`,
+          `<div class="kpi"><div class="k">Runway Max Pools Needed</div><div class="v">${pools}× ($${runwayEst}/mo)</div></div>`,
+          `<div class="kpi dark"><div class="k">Luroa Creator Flat Rate</div><div class="v">$${luroaCreator}/mo (0 cr)</div></div>`,
+          `<div class="kpi"><div class="k">Est. Monthly Savings</div><div class="v">$${saveMo}/mo</div></div>`
+        ].join('');
+      }
+
+      function renderShots() {
+        const blocks = scriptEl.value.trim().split(/\n{2,}/).map(b => b.replace(/^\d+\n\d{2}:\d{2}:\d{2}.*\n/, '').replace(/\n/g, ' ').trim()).filter(Boolean);
+        const shots = [];
+        let cur = [], sec = 0;
+        const flush = () => {
+          if (!cur.length) return;
+          const idx = shots.length + 1;
+          const d = Math.min(15, Math.max(4, Math.ceil(sec)));
+          shots.push(`<div class="shot"><strong>Shot ${idx} · ${ratio} · ${d}s</strong> ${idx > 1 ? '<code>[Continue from last frame]</code>' : '<code>[Lock 4K still → Animate with Sound]</code>'}<div>"${cur.join(' ')}"</div></div>`);
+          cur = []; sec = 0;
+        };
+        for (const line of blocks) {
+          const w = line.split(/\s+/).length;
+          const est = Math.max(2, (w / 145) * 60 + 0.6);
+          if (cur.length && sec + est > 12) flush();
+          cur.push(line); sec += est;
+        }
+        flush();
+        shotOut.innerHTML = shots.join('');
+      }
+
+      document.getElementById('billingGroup').addEventListener('click', (e) => {
+        if (!e.target.dataset.val) return;
+        billing = e.target.dataset.val;
+        document.querySelectorAll('#billingGroup .pill').forEach(p => p.classList.toggle('active', p.dataset.val === billing));
+        renderCalc();
+      });
+      document.getElementById('ratioGroup').addEventListener('click', (e) => {
+        if (!e.target.dataset.val) return;
+        ratio = e.target.dataset.val;
+        document.querySelectorAll('#ratioGroup .pill').forEach(p => p.classList.toggle('active', p.dataset.val === ratio));
+        renderShots();
+      });
+      [clipsEl, secsEl, retakesEl].forEach(el => el.addEventListener('input', renderCalc));
+      scriptEl.addEventListener('input', renderShots);
+      renderCalc();
+      renderShots();
+    })();
+  </script>
+</body>
+</html>
